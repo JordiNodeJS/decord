@@ -53,7 +53,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${oswald.variable} ${roboto.variable}`}>
+    <html lang="es" suppressHydrationWarning className={`${oswald.variable} ${roboto.variable}`}>
       <body>
         <Header />
         <main id="main-content">{children}</main>

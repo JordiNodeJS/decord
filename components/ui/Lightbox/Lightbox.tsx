@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useCallback } from "react";
+import { useEffect, useCallback, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import styles from "./Lightbox.module.css";
 
@@ -27,6 +28,7 @@ export default function Lightbox({
   onPrevious,
   onThumbnailClick,
 }: LightboxProps) {
+  const [mounted, setMounted] = useState(false);
   const currentImage = images[currentIndex];
 
   // Handle keyboard navigation
@@ -40,6 +42,7 @@ export default function Lightbox({
   );
 
   useEffect(() => {
+    setMounted(true);
     document.addEventListener("keydown", handleKeyDown);
     // Prevent body scroll when lightbox is open
     document.body.style.overflow = "hidden";
@@ -50,7 +53,9 @@ export default function Lightbox({
     };
   }, [handleKeyDown]);
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <div className={styles.lightbox}>
       {/* Overlay */}
       <div className={styles.lightbox__overlay} onClick={onClose} />
@@ -159,6 +164,7 @@ export default function Lightbox({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
